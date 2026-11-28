@@ -55,8 +55,12 @@ struct WeightModifier: ViewModifier {
         if let w = weight, w > 0 {
             switch layoutAxis {
             case .horizontal:
+                // LOCAL DEVIATION (poc0, 2026-11-28): a stretched box must
+                // keep its content LEADING-anchored — web core's flex-grow
+                // grows the box, it never center-aligns the child's text.
+                // Centering here made label columns float (Kriya cards).
                 content
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .layoutPriority(w)
             case .vertical:
                 content

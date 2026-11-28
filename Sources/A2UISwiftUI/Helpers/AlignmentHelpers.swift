@@ -37,6 +37,10 @@ func a2uiVerticalAlignment(_ align: Align?) -> VerticalAlignment {
     case .start: return .top
     case .center: return .center
     case .end: return .bottom
+    // LOCAL DEVIATION (poc0, 2026-11-28): align:"baseline" — not in the
+    // v0.9 enum, arrives as .unknown; mixed-size label/value rows need
+    // first-baseline anchoring (the label must not sit above the value).
+    case .unknown("baseline"): return .firstTextBaseline
     default: return .top
     }
 }
